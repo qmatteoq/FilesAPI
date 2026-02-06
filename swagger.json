@@ -1,0 +1,82 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Files API",
+    "description": "Upload binary files for Copilot Studio agent testing.",
+    "version": "v1"
+  },
+  "host": "ckbrm1vd-5116.euw.devtunnels.ms",
+  "schemes": [
+    "https"
+  ],
+  "paths": {
+    "/files": {
+      "post": {
+        "tags": [
+          "FilesAPI"
+        ],
+        "summary": "Uploads a single binary file.",
+        "description": "Send a JSON object with 'fileContent' (base64-encoded file) and an optional 'fileName'.",
+        "operationId": "UploadFile",
+        "consumes": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "required": true,
+            "schema": {
+              "required": [
+                "fileContent"
+              ],
+              "type": "object",
+              "properties": {
+                "fileContent": {
+                  "format": "byte",
+                  "description": "Base64-encoded file content.",
+                  "type": "string"
+                },
+                "fileName": {
+                  "description": "Optional original file name (e.g. report.pdf).",
+                  "type": "string"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "File uploaded successfully."
+          },
+          "400": {
+            "description": "The request is invalid (missing or empty file)."
+          }
+        }
+      }
+    },
+    "/files/{fileName}": {
+      "get": {
+        "tags": [
+          "FilesAPI"
+        ],
+        "summary": "Downloads a previously uploaded file.",
+        "description": "Use the server-generated file name returned by the upload endpoint.",
+        "operationId": "DownloadFile",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "fileName",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    }
+  }
+}

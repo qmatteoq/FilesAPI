@@ -1,0 +1,20 @@
+@FilesAPI_HostAddress = https://localhost:7110
+
+### Upload a binary file (update the payload or boundary as needed)
+POST {{FilesAPI_HostAddress}}/files
+Content-Type: multipart/form-data; boundary=boundary123
+
+--boundary123
+Content-Disposition: form-data; name="file"; filename="sample.txt"
+Content-Type: text/plain
+
+< ./sample.txt
+--boundary123--
+
+### Download a file returned by the upload response
+@StoredFileName = replace-with-stored-name
+
+GET {{FilesAPI_HostAddress}}/files/{{StoredFileName}}
+Accept: application/octet-stream
+
+###
